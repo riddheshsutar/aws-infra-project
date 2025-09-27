@@ -36,14 +36,24 @@ aws-infra-project/
 ---
 
 ## 📸 Project Outputs
+**Application running via **ALB DNS** (`terraform output alb_dns_name`) 
+<img width="1521" height="378" alt="01_alb_app" src="https://github.com/user-attachments/assets/084cd3e7-8e23-4385-8a0e-1e5502c8fe5c" />
 
-| Step | Description | Screenshot |
-|------|-------------|-------------|
-| 1 | Application running via **ALB DNS** (`terraform output alb_dns_name`) | ![ALB App](./screenshots/01_alb_app.png) |
-| 2 | **EC2 Auto Scaling Group** instances (tagged `app-server`) | ![EC2 Instances](./screenshots/02_ec2_asg.png) |
-| 3 | **RDS MySQL Database** status = Available, endpoint visible | ![RDS DB](./screenshots/03_rds.png) |
-| 4 | **Terraform Outputs** showing ALB DNS, RDS endpoint, SG, Subnets | ![Terraform Outputs](./screenshots/04_terraform_outputs.png) |
-| 5 | **Auto Scaling** | ![ASG](./screenshots/05_asg_policies.png) |
+**EC2 Auto Scaling Group** instances (tagged `app-server`)
+<img width="1564" height="230" alt="02_ec2_asg" src="https://github.com/user-attachments/assets/e67352d0-77ee-4576-88ff-5d4cdbe31a0b" />
+
+**RDS MySQL Database** status = Available, endpoint visible 
+<img width="1525" height="255" alt="03_rds" src="https://github.com/user-attachments/assets/ba098fdb-6db4-48b8-9ddc-ead13c7c4739" />
+
+**Terraform Outputs** showing ALB DNS, RDS endpoint, SG, Subnets 
+<img width="1231" height="545" alt="04_terraform_outputs" src="https://github.com/user-attachments/assets/5e614191-fe9a-47f4-8764-e97516e504fd" />
+
+**Auto Scaling** 
+<img width="1545" height="281" alt="Auto Scaling" src="https://github.com/user-attachments/assets/8a207171-6a14-4cf6-8e9e-586ca5d9a8b6" />
+
+**Registered Targets**
+<img width="1540" height="385" alt="Registered Targets" src="https://github.com/user-attachments/assets/f6cf92a6-cf68-40e9-980f-bb62b7404654" />
+
 
 
 ---
@@ -63,26 +73,23 @@ aws-infra-project/
    git clone <your-repo-url>
    cd aws-infra-project
 Initialize Terraform:
-
-bash
 terraform init
-Validate plan:
 
-bash
+Validate Terraform:
+terraform validate
+
+Plan Terraform:
 terraform plan
+
 Apply changes:
-
-bash
 terraform apply -auto-approve
-Get ALB DNS & test app:
 
-bash
+Get ALB DNS & test app:
 terraform output alb_dns_name
+
 📌 Future Improvements
 Add CI/CD pipeline (GitHub Actions → Terraform Cloud / AWS CodePipeline)
-
 Use Parameter Store / Secrets Manager for DB credentials
-
 Add monitoring dashboards with CloudWatch or Grafana
 
 👨‍💻 Author
